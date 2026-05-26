@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>祝莉越 | AI Agent 工程实习生 个人主页</title>
+    <style>
+        /* 全局重置 & 基础设定 8px 倍数间距规范 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        :root {
+            /* 60-30-10 配色法则 莫兰迪低饱和创意插画风 */
+            --main: #2c3e50;     /* 主色60% 深灰蓝 */
+            --secondary: #7f8c8d; /* 辅助色30% 浅灰 */
+            --accent: #3498db;   /* 点缀色10% 浅蓝 */
+            --white: #f8f9fa;
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-48: 48px;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--main);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-24) 0;
+        }
+
+        /* 首屏 Hero 区域 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ecf0f1 0%, #dfe6e9 100%);
+            padding: 0 var(--space-16);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--main);
+            margin-bottom: var(--space-16);
+            font-weight: 700;
+        }
+
+        .hero .position {
+            font-size: 20px;
+            color: var(--accent);
+            margin-bottom: var(--space-24);
+            letter-spacing: 2px;
+        }
+
+        .hero .slogan {
+            font-size: 16px;
+            color: var(--secondary);
+            max-width: 600px;
+            margin-bottom: var(--space-32);
+        }
+
+        .btn {
+            padding: var(--space-12) var(--space-24);
+            background-color: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--main);
+        }
+
+        /* 通用模块标题 */
+        .section-title {
+            font-size: 28px;
+            text-align: center;
+            margin: var(--space-48) 0 var(--space-32);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: var(--space-8) auto 0;
+        }
+
+        /* 关于我 */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-32);
+            align-items: center;
+        }
+
+        .about-img {
+            background-color: #ddd;
+            border-radius: 12px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            /* 插画占位图 */
+            background: url("https://picsum.photos/600/400") center/cover no-repeat;
+        }
+
+        .about-text h3 {
+            font-size: 22px;
+            margin-bottom: var(--space-16);
+            color: var(--main);
+        }
+
+        .about-text p {
+            color: var(--secondary);
+            margin-bottom: var(--space-16);
+        }
+
+        /* 能力技能标签 */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-16);
+            justify-content: center;
+            margin-bottom: var(--space-32);
+        }
+
+        .skill-tag {
+            padding: var(--space-8) var(--space-16);
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--accent);
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+        }
+
+        /* 项目经历 */
+        .project-card {
+            background-color: #fff;
+            padding: var(--space-24);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: var(--space-24);
+        }
+
+        .project-card h3 {
+            font-size: 20px;
+            margin-bottom: var(--space-8);
+            color: var(--main);
+        }
+
+        .project-time {
+            color: var(--accent);
+            font-size: 14px;
+            margin-bottom: var(--space-16);
+        }
+
+        .project-card ul {
+            list-style: none;
+            color: var(--secondary);
+        }
+
+        .project-card li {
+            margin-bottom: var(--space-8);
+            padding-left: var(--space-16);
+            position: relative;
+        }
+
+        .project-card li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        /* 学生工作 */
+        .work-card {
+            background-color: #fff;
+            padding: var(--space-24);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: var(--space-24);
+        }
+
+        /* 联系方式 */
+        .contact {
+            text-align: center;
+            padding: var(--space-48) 0;
+            background-color: var(--main);
+            color: #fff;
+            margin-top: var(--space-48);
+        }
+
+        .contact p {
+            margin: var(--space-16) 0;
+            font-size: 16px;
+        }
+
+        /* 响应式适配手机 */
+        @media (max-width: 768px) {
+            .about {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 首屏区域 -->
+    <section class="hero">
+        <h1>祝莉越</h1>
+        <div class="position">AI Agent 工程实习生 | 计算机本科在读</div>
+        <p class="slogan">深耕AI图像识别与系统开发，热爱AI Agent技术，擅长需求拆解、模块化开发与跨团队协作</p>
+        <a href="#about" class="btn">了解更多</a>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="container">
+        <h2 class="section-title">关于我</h2>
+        <div class="about">
+            <div class="about-img">
+                <!-- 插画/个人形象占位图 -->
+            </div>
+            <div class="about-text">
+                <h3>个人简介</h3>
+                <p>20岁 | 重庆 | 重庆移通学院 计算机科学与技术本科（2024-2028）</p>
+                <p>主修数据结构与算法、Web开发、人工智能导论、图像处理，自学NLP/LLM入门课程，持续跟踪AI Agent技术动态。</p>
+                <p>具备AI图像识别系统开发、Java/Web后端开发、大型活动统筹协作经验，自驱力强，可长期实习并争取转正。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业技能 -->
+    <section class="container">
+        <h2 class="section-title">能力关键词</h2>
+        <div class="skills">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">LLM & AI Agent</span>
+            <span class="skill-tag">图像识别</span>
+            <span class="skill-tag">Web开发</span>
+            <span class="skill-tag">需求拆解</span>
+            <span class="skill-tag">模块化开发</span>
+            <span class="skill-tag">跨团队协作</span>
+            <span class="skill-tag">Excel数据分析</span>
+            <span class="skill-tag">API接口调用</span>
+        </div>
+    </section>
+
+    <!-- 项目经历 -->
+    <section class="container">
+        <h2 class="section-title">项目经历</h2>
+        <div class="project-card">
+            <h3>智慧农业产物状态识别系统</h3>
+            <div class="project-time">2026年3月 - 2026年4月 | 系统设计与AI应用开发</div>
+            <ul>
+                <li>参与农业产物状态识别需求分析，设计前端+后端+AI图像识别整体系统架构</li>
+                <li>调用深度学习图像识别模型，实现图像预处理、自动分类与状态判断，封装模型接口</li>
+                <li>使用Java/Web技术栈开发前后端服务，日志分析与参数调优，识别准确率提升约35%</li>
+                <li>采用模块化开发，编写技术文档，完成团队联调测试，具备版本迭代与问题定位能力</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 学生工作经历 -->
+    <section class="container">
+        <h2 class="section-title">协作经历</h2>
+        <div class="work-card">
+            <h3>校团委组织部干部</h3>
+            <div class="project-time">2024年9月 - 2025年9月 | 跨部门统筹与执行</div>
+            <ul>
+                <li>主导1500+人大型展演活动，拆解8大子任务，协调4个部门分工，制定甘特图推进落地</li>
+                <li>每周组织跨部门例会，同步进度、汇总需求，具备清晰指令传达与问题升级能力</li>
+                <li>处理场地变更、彩排延迟等突发风险，动态调配资源，活动好评率超90%</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 爱好特长 -->
+    <section class="container">
+        <h2 class="section-title">爱好特长</h2>
+        <div class="work-card">
+            <ul>
+                <li>摄影：对色彩、构图有独立审美理解</li>
+                <li>旅行：热爱户外运动，擅长整理深度旅行攻略</li>
+                <li>阅读&电影：热衷文学、诗歌，注重内在沉淀</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="contact">
+        <h2 class="section-title" style="color:#fff;">联系我</h2>
+        <p>📱 手机：13066668888</p>
+        <p>📧 邮箱：cnsupport@163.com</p>
+        <p>📍 所在地：重庆</p>
+    </section>
+</body>
+</html>
